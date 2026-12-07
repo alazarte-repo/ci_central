@@ -65,3 +65,8 @@ jobs:
           exit-code: '1'
           severity: CRITICAL
 
+      # Publicar solamente si el escaneo fue OK
+      - name: Publicar imagen en GHCR
+        run: docker push ${{ steps.meta.outputs.tags }}
+        shell: bash
+
