@@ -5,6 +5,7 @@ on:
   workflow_call:
     inputs:
       image-name:
+        description: 'Nombre de la imagen Docker'
         required: true
         type: string
 
@@ -19,6 +20,12 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      # Preparar el entorno mediante Composite Action
+      - name: Preparar entorno Node.js
+        uses: alazarte-repo/ci-central/setup-ambiente@main
+        with:
+          node-version: '20'
+
       # Configurar Docker Buildx
       - name: Configurar Docker Buildx
         uses: docker/setup-buildx-action@v3
