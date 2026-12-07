@@ -2,6 +2,13 @@
 name: 'Preparar entorno Node.js'
 description: 'Configura y prepara el entorno de ejecución.'
 
+# Parámetros que puede recibir la acción
+inputs:
+  node-version:
+    description: 'Versión de Node.js'
+    required: false
+    default: '20'
+
 runs:
   using: 'composite'
   steps:
@@ -12,3 +19,16 @@ runs:
       uses: actions/setup-node@v4
       with:
         node-version: ${{ inputs.node-version }}
+        
+    # Identifica el caché según el sistema operativo y el contenido del archivo package-lock.json.
+    - name: Recuperar caché de npm
+      uses: actions/cache@v4
+      with:
+        path: ~/.npm
+        key: ${{ runner.os }}-npm-${{ hashFiles('**/package-lock.json') }}
+        restore-keys: |
+          ${{ runner.os }}-npm-
+
+    - name: Instalar dependencias
+      shell: bash
+      run: npm ci
