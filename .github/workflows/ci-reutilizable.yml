@@ -22,7 +22,7 @@ jobs:
     steps:
       # Preparar el entorno mediante Composite Action
       - name: Preparar entorno Node.js
-        uses: alazarte-repo/ci-central/setup-ambiente@main
+        uses: alazarte-repo/ci_central/setup-ambiente@main
         with:
           node-version: '20'
 
